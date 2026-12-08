@@ -47,9 +47,9 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - name: Setup Wireguard
-        uses: niklaskeerl/easy-wireguard-action@v2
+        uses: annuaire-entreprises-data-gouv-fr/github-actions/.github/actions/wireguard-up@wireguard/v1
         with:
-          WG_CONFIG_FILE: ${{ secrets.WG_CONFIG_FILE }}
+          wg-config-file: ${{ secrets.WG_CONFIG_FILE }}
       - uses: annuaire-entreprises-data-gouv-fr/github-actions/.github/actions/deploy@v1.1
         with:
           app-to-deploy: "annuaire-entreprises-api-proxy"
@@ -63,3 +63,6 @@ jobs:
           notify-on-success: true
           tchap-url: ${{ secrets.TCHAP_URL }}
           tchap-token: ${{ secrets.TCHAP_TOKEN }}
+      - name: Stop Wireguard
+        if: always()
+        uses: annuaire-entreprises-data-gouv-fr/github-actions/.github/actions/wireguard-down@wireguard/v1
