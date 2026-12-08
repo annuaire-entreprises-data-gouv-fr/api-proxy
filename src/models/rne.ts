@@ -10,6 +10,7 @@ export interface IEtatCivil {
   dateNaissancePartial: string;
   estDemissionnaire: boolean;
   nom: string;
+  nomUsage: string;
   prenom: string;
   role: string;
 }

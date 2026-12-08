@@ -101,6 +101,7 @@ const mapPersonnePhysiqueToDomainObject = (
   const {
     prenoms = [""],
     nom = "",
+    nomUsage = "",
     dateDeNaissance = "",
   } = pp?.identite.entrepreneur?.descriptionPersonne || {};
 
@@ -113,6 +114,7 @@ const mapPersonnePhysiqueToDomainObject = (
         dateNaissancePartial: dateDeNaissance,
         estDemissionnaire: false,
         nom,
+        nomUsage,
         prenom: prenoms.join(", "),
         role: "",
       },
@@ -147,10 +149,6 @@ const mapDirigeantsToDomainObject = (
         dateDeNaissance = "",
       } = p.individu?.descriptionPersonne || {};
 
-      const nomComplet = `${
-        nomUsage && nom ? `${nomUsage} (${nom})` : `${nomUsage || nom || ""}`
-      }`;
-
       const role =
         p.libelleRoleEntreprise ||
         libelleFromCodeRoleDirigeant(p?.roleEntreprise);
@@ -160,7 +158,8 @@ const mapDirigeantsToDomainObject = (
         dateNaissanceFull: "",
         dateNaissancePartial: dateDeNaissance,
         estDemissionnaire: p.mentionDemissionOrdre,
-        nom: nomComplet,
+        nom,
+        nomUsage,
         prenom: prenoms.join(", "),
         role,
       } as IEtatCivil;
