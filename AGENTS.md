@@ -32,7 +32,7 @@ Hono params are typed as strings for typed routes, so pass them directly into va
 For request cancellation, use the Fetch request signal:
 
 ```ts
-c.req.raw.signal
+c.req.raw.signal;
 ```
 
 ## Error Handling

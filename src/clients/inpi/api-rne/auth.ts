@@ -4,11 +4,8 @@ import {
   HttpTooManyRequests,
   HttpUnauthorizedError,
 } from "../../../http-exceptions";
-import {
-  httpClient,
-  httpGet,
-  type IDefaultRequestConfig,
-} from "../../../utils/network";
+import type { IDefaultRequestConfig } from "../../../utils/network";
+import { httpClient, httpGet } from "../../../utils/network";
 import routes from "../../urls";
 
 dotenv.config();
@@ -91,7 +88,6 @@ export class RNEClient {
     return "main";
   };
 
-  // biome-ignore lint/style/useThisInClassMethods: The default account uses instance state.
   refreshToken = async (account: RNEAccount = this.getActiveAccount()) => {
     const username =
       account === "fallback"

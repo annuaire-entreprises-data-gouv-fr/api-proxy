@@ -2,6 +2,7 @@ import { performance } from "node:perf_hooks";
 import type { BuildStorage } from "axios-cache-interceptor";
 import { createClient } from "redis";
 import { logWarningInSentry } from "../../sentry";
+import { RedisStorageException } from "./redis-storage-exception";
 import { redisPromiseTimeout } from "./redis-timeout";
 
 export class RedisStorage implements BuildStorage {
@@ -169,12 +170,4 @@ export class RedisStorageMock implements BuildStorage {
     this.cache.delete(_key);
     return Promise.resolve();
   };
-}
-
-export class RedisStorageException extends Error {
-  name: string;
-  constructor({ name = "RedisStorageException", message = "" }) {
-    super(message);
-    this.name = name;
-  }
 }
