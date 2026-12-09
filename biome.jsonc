@@ -4,7 +4,8 @@
   "linter": {
     "rules": {
       "style": {
-        "noMagicNumbers": "off"
+        "noMagicNumbers": "off",
+        "noExcessiveClassesPerFile": "off"
       },
       "complexity": {
         "noExcessiveCognitiveComplexity": "off"

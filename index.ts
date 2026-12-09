@@ -1,5 +1,4 @@
 import { serve } from "@hono/node-server";
-// biome-ignore lint/performance/noNamespaceImport: Sentry namespace needed
 import * as Sentry from "@sentry/node";
 import dotenv from "dotenv";
 import { Hono } from "hono";

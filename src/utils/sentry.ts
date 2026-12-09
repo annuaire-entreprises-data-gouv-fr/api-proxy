@@ -1,6 +1,5 @@
-// biome-ignore lint/performance/noNamespaceImport: Sentry namespace needed
 import * as Sentry from "@sentry/node";
-import { RedisStorageException } from "./network/storage/redis-storage";
+import { RedisStorageException } from "./network/storage/redis-storage-exception";
 
 export interface IScope {
   browser?: string;

@@ -1,11 +1,8 @@
 import http from "node:http";
 import https from "node:https";
 import Axios from "axios";
-import {
-  type AxiosCacheInstance,
-  buildStorage,
-  setupCache,
-} from "axios-cache-interceptor";
+import type { AxiosCacheInstance } from "axios-cache-interceptor";
+import { buildStorage, setupCache } from "axios-cache-interceptor";
 import constants from "../../constants";
 import { CACHE_TIMEOUT, defaultCacheConfig } from "./cache-config";
 import {
