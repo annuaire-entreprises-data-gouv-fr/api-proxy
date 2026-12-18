@@ -150,8 +150,10 @@ const mapDirigeantsToDomainObject = (
       } = p.individu?.descriptionPersonne || {};
 
       const role =
-        p.libelleRoleEntreprise ||
-        libelleFromCodeRoleDirigeant(p?.roleEntreprise);
+        p.roleEntreprise === "99"
+          ? p.autreRoleEntreprise
+          : p.libelleRoleEntreprise ||
+            libelleFromCodeRoleDirigeant(p.roleEntreprise);
 
       return {
         dateDemission: p.dateMentionDemissionOrdre ?? null,

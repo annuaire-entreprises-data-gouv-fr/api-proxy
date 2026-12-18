@@ -61,6 +61,7 @@ interface IRNEAdresse {
 
 interface IRNEPouvoir {
   adresseEntreprise?: IRNEAdresse;
+  autreRoleEntreprise?: string; // 'Autre role',
   dateMentionDemissionOrdre?: string;
   entreprise?: {
     roleEntreprise: string; //'71',
