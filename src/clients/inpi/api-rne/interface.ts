@@ -40,6 +40,7 @@ interface IRNEEntrepreneur {
     nomUsage: string;
     dateDeNaissance: string;
   };
+  qualiteArtisan?: string | null;
 }
 
 interface IRNEAdresse {
@@ -96,9 +97,11 @@ interface IRNEPouvoir {
       situationMatrimoniale: string; // '1';
     };
     adresseDomicile: IRNEAdresse;
+    qualiteArtisan?: string | null;
   };
   libelleRoleEntreprise: string; // 'Commissaire aux comptes titulaire',
   mentionDemissionOrdre: boolean;
+  qualiteArtisan?: string | null;
   representant?: {
     descriptionPersonne: {
       sirenPresent: boolean;

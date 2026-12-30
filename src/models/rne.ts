@@ -12,6 +12,7 @@ export interface IEtatCivil {
   nom: string;
   nomUsage: string;
   prenom: string;
+  qualiteArtisan: string | null;
   role: string;
 }
 
