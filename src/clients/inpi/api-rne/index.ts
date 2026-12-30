@@ -6,7 +6,10 @@ import type {
   IPersonneMorale,
 } from "../../../models/rne";
 import type { Siren } from "../../../models/siren-and-siret";
-import { libelleFromCodeRoleDirigeant } from "../../../utils/helpers/labels";
+import {
+  libelleFromCodeRoleDirigeant,
+  libelleFromQualiteArtisan,
+} from "../../../utils/helpers/labels";
 import { logWarningInSentry } from "../../../utils/sentry";
 import routes from "../../urls";
 import { formatINPIDateField } from "../helper";
@@ -116,6 +119,9 @@ const mapPersonnePhysiqueToDomainObject = (
         nom,
         nomUsage,
         prenom: prenoms.join(", "),
+        qualiteArtisan: libelleFromQualiteArtisan(
+          pp?.identite.entrepreneur?.qualiteArtisan
+        ),
         role: "",
       },
     ],
@@ -161,6 +167,9 @@ const mapDirigeantsToDomainObject = (
         nom,
         nomUsage,
         prenom: prenoms.join(", "),
+        qualiteArtisan: libelleFromQualiteArtisan(
+          p.qualiteArtisan || p.individu.qualiteArtisan
+        ),
         role,
         dateDemission: p.dateMentionDemissionOrdre ?? null,
         estDemissionnaire: p.mentionDemissionOrdre,
