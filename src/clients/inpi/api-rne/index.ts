@@ -156,14 +156,14 @@ const mapDirigeantsToDomainObject = (
             libelleFromCodeRoleDirigeant(p.roleEntreprise);
 
       return {
-        dateDemission: p.dateMentionDemissionOrdre ?? null,
         dateNaissanceFull: "",
         dateNaissancePartial: dateDeNaissance,
-        estDemissionnaire: p.mentionDemissionOrdre,
         nom,
         nomUsage,
         prenom: prenoms.join(", "),
         role,
+        dateDemission: p.dateMentionDemissionOrdre ?? null,
+        estDemissionnaire: p.mentionDemissionOrdre,
       } as IEtatCivil;
     }
     const {
@@ -180,5 +180,7 @@ const mapDirigeantsToDomainObject = (
       natureJuridique: formeJuridique,
       role,
       siren,
+      dateDemission: p.dateMentionDemissionOrdre ?? null,
+      estDemissionnaire: p.mentionDemissionOrdre,
     } as IPersonneMorale;
   }) || [];
